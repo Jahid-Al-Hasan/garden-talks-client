@@ -1,9 +1,31 @@
+import { useContext } from "react";
 import { AiFillGoogleCircle } from "react-icons/ai";
-import { Link } from "react-router";
+import { Link, Navigate } from "react-router";
+import { AuthContext } from "../../provider/AuthContext";
+import Loading from "../../components/Loading/Loading";
+import Swal from "sweetalert2";
 
 const Login = () => {
+  const { user, loading, signInWithGoogle } = useContext(AuthContext);
+  if (loading) {
+    return <Loading />;
+  }
+
+  if (user) {
+    return <Navigate to="/" />;
+  }
   //   handle signin with google
-  const handleSignInWithGoogle = () => {};
+  const handleSignInWithGoogle = () => {
+    signInWithGoogle()
+      .then(() => {
+        Swal.fire({
+          title: "login successfully",
+          icon: "success",
+          draggable: true,
+        });
+      })
+      .catch((err) => console.log(err));
+  };
 
   //   handle login using email & password
   const handleLogin = (e) => {

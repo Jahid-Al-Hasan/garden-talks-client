@@ -1,7 +1,15 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link, NavLink } from "react-router";
+import { AuthContext } from "../provider/AuthContext";
+import Swal from "sweetalert2";
+import { ThemeContext } from "../provider/ThemeContext";
+import { MdDarkMode } from "react-icons/md";
+import { CiLight } from "react-icons/ci";
 
 const Navbar = () => {
+  const { user, logOut } = useContext(AuthContext);
+  const { theme, setTheme } = useContext(ThemeContext);
+
   const links = (
     <>
       <li>
@@ -21,6 +29,26 @@ const Navbar = () => {
       </li>
     </>
   );
+
+  const handleTheme = () => {
+    if (theme === "light") {
+      setTheme("dark");
+    } else {
+      setTheme("light");
+    }
+  };
+
+  const handleLogout = () => {
+    logOut()
+      .then(() => {
+        Swal.fire({
+          title: "Logout successfully",
+          icon: "success",
+          draggable: true,
+        });
+      })
+      .catch((err) => console.log(err));
+  };
   return (
     <div>
       <div className="navbar bg-base-100 shadow-sm">
@@ -89,54 +117,28 @@ const Navbar = () => {
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">{links}</ul>
           </div>
-          <Link to="/login" className="btn btn-primary btn-sm">
-            Login
-          </Link>
+          {user ? (
+            <Link
+              to="/"
+              className="btn btn-primary"
+              onClick={() => handleLogout()}
+            >
+              Logout
+            </Link>
+          ) : (
+            <Link to="/login" className="btn btn-primary btn-sm">
+              Login
+            </Link>
+          )}
 
           {/* theme controller */}
-          <label className="toggle text-base-content">
-            <input type="checkbox" value="dark" className="theme-controller" />
-
-            <svg
-              aria-label="sun"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-            >
-              <g
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                strokeWidth="2"
-                fill="none"
-                stroke="currentColor"
-              >
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2"></path>
-                <path d="M12 20v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="m17.66 17.66 1.41 1.41"></path>
-                <path d="M2 12h2"></path>
-                <path d="M20 12h2"></path>
-                <path d="m6.34 17.66-1.41 1.41"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
-              </g>
-            </svg>
-
-            <svg
-              aria-label="moon"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-            >
-              <g
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                strokeWidth="2"
-                fill="none"
-                stroke="currentColor"
-              >
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-              </g>
-            </svg>
-          </label>
+          <div onClick={() => handleTheme()}>
+            {theme === "light" ? (
+              <MdDarkMode size={32} />
+            ) : (
+              <CiLight size={32} />
+            )}
+          </div>
         </div>
       </div>
     </div>

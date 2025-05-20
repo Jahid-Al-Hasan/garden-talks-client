@@ -1,13 +1,36 @@
-import React, { useState } from "react";
-import { Link } from "react-router";
+import React, { useContext, useState } from "react";
+import { Link, Navigate } from "react-router";
 import { AiFillGoogleCircle } from "react-icons/ai";
 import { FaEye } from "react-icons/fa";
 import { IoEyeOff } from "react-icons/io5";
+import { AuthContext } from "../../provider/AuthContext";
+import Swal from "sweetalert2";
+import Loading from "../../components/Loading/Loading";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
+
+  const { user, loading, signInWithGoogle } = useContext(AuthContext);
+
+  if (loading) {
+    return <Loading />;
+  }
+
+  if (user) {
+    return <Navigate to="/" />;
+  }
   //   handle signin with google
-  const handleSignInWithGoogle = () => {};
+  const handleSignInWithGoogle = () => {
+    signInWithGoogle()
+      .then(() => {
+        Swal.fire({
+          title: "Register successfully",
+          icon: "success",
+          draggable: true,
+        });
+      })
+      .catch((err) => console.log(err));
+  };
 
   const handleSignup = (e) => {
     e.preventDefault();
@@ -113,7 +136,7 @@ const Register = () => {
         <div className="my-6 mx-auto text-center space-x-3">
           <h3 className="text-sm text-accent my-4">Or Signup using</h3>
           <button
-            onClick={handleSignInWithGoogle}
+            onClick={() => handleSignInWithGoogle()}
             className="text-secondary cursor-pointer"
           >
             <AiFillGoogleCircle size={32} />

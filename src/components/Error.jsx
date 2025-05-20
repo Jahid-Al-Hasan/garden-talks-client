@@ -1,10 +1,14 @@
 import React from "react";
+import Navbar from "./Navbar";
 
 const Error = () => {
   return (
-    <div className="min-h-screen flex justify-center items-center ">
-      <h3>404 | Page not found</h3>
-    </div>
+    <>
+      <Navbar />
+      <div className="min-h-screen flex justify-center items-center ">
+        <h3>404 | Page not found</h3>
+      </div>
+    </>
   );
 };
 

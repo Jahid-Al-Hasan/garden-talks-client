@@ -4,6 +4,7 @@ import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
   onAuthStateChanged,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut,
   updateProfile,
@@ -38,6 +39,13 @@ const AuthProvider = ({ children }) => {
     }).finally(() => setLoading(false));
   };
 
+  const loginUser = (email, password) => {
+    setLoading(true);
+    return signInWithEmailAndPassword(auth, email, password).finally(() =>
+      setLoading(false)
+    );
+  };
+
   const logOut = () => {
     setLoading(true);
     return signOut(auth).finally(() => setLoading(false));
@@ -57,6 +65,7 @@ const AuthProvider = ({ children }) => {
     signInWithGoogle,
     createUser,
     profileUpdate,
+    loginUser,
     logOut,
   };
   return (

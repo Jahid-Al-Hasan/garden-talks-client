@@ -31,7 +31,14 @@ const Register = () => {
           draggable: true,
         });
       })
-      .catch((err) => console.log(err));
+      .catch((err) => {
+        Swal.fire({
+          title: err.message,
+          icon: "error",
+          draggable: true,
+        });
+        console.log(err);
+      });
   };
 
   const handleSignup = (e) => {

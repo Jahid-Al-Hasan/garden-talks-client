@@ -6,7 +6,8 @@ import Loading from "../../components/Loading/Loading";
 import Swal from "sweetalert2";
 
 const Login = () => {
-  const { user, loading, signInWithGoogle } = useContext(AuthContext);
+  const { user, loading, signInWithGoogle, loginUser } =
+    useContext(AuthContext);
 
   if (loading) {
     return <Loading />;
@@ -32,9 +33,24 @@ const Login = () => {
   const handleLogin = (e) => {
     e.preventDefault();
 
-    const name = e.target.email.value;
+    const email = e.target.email.value;
     const password = e.target.password.value;
-    console.log(name, password);
+
+    loginUser(email, password)
+      .then(() => {
+        Swal.fire({
+          title: "Login successfully",
+          icon: "success",
+          draggable: true,
+        });
+      })
+      .catch((err) => {
+        Swal.fire({
+          title: err.message,
+          icon: "error",
+          draggable: true,
+        });
+      });
   };
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-82px)]">

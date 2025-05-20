@@ -1,8 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import RootLayout from "../layouts/RootLayout";
 import Error from "../components/Error";
-import Home from "../pages/Home";
-import Login from "../pages/Login/Login";
+import Home from "../pages/Home/Home.jsx";
+import Login from "../pages/Login/Login.jsx";
 import Register from "../pages/Register/Register";
 
 const router = createBrowserRouter([

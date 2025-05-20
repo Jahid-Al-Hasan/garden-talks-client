@@ -1,11 +1,10 @@
-import { AiFillGithub, AiFillGoogleCircle } from "react-icons/ai";
+import { AiFillGoogleCircle } from "react-icons/ai";
 import { Link } from "react-router";
 
 const Login = () => {
   //   handle signin with google
   const handleSignInWithGoogle = () => {};
-  //   handle signin with github
-  const handleSignInWithGithub = () => {};
+
   //   handle login using email & password
   const handleLogin = (e) => {
     e.preventDefault();
@@ -70,10 +69,7 @@ const Login = () => {
             </div>
             <p className="px-6 text-sm text-center dark:text-gray-600">
               Don't have an account yet?
-              <Link
-                to="/auth/register"
-                className="hover:underline text-primary"
-              >
+              <Link to="/register" className="hover:underline text-primary">
                 {" "}
                 Sign up
               </Link>
@@ -89,12 +85,6 @@ const Login = () => {
             className="text-secondary cursor-pointer"
           >
             <AiFillGoogleCircle size={32} />
-          </button>
-          <button
-            onClick={() => handleSignInWithGithub()}
-            className="text-black cursor-pointer"
-          >
-            <AiFillGithub size={32} />
           </button>
         </div>
       </div>

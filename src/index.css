@@ -2,3 +2,22 @@
 @plugin "daisyui" {
   themes: all;
 }
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  --color-primary: #34a853;
+  --color-secondary: #e94c3d;
+  --color-base-200: #f3f3f3;
+  --color-base-300: #e7e7e7;
+  --color-accent: #706f6f;
+}
+
+@utility btn-primary {
+  @apply text-white;
+}
+
+ul li a.active {
+  color: #1d4ed8;
+  text-decoration: underline;
+}

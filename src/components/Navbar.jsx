@@ -1,28 +1,23 @@
 import React from "react";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const Navbar = () => {
   const links = (
     <>
       <li>
-        <Link to="/ ">Home</Link>
+        <NavLink to="/">Home</NavLink>
       </li>
       <li>
-        <Link to="/explore-gardeners">Explore Gardeners</Link>
+        <NavLink to="/explore-gardeners">Explore Gardeners</NavLink>
       </li>
       <li>
-        <Link to="/browse-tips">Browse Tips</Link>
+        <NavLink to="/browse-tips">Browse Tips</NavLink>
       </li>
       <li>
-        <Link to="/share-tips">Share a Garden Tip</Link>
+        <NavLink to="/share-tips">Share a Garden Tip</NavLink>
       </li>
       <li>
-        <Link to="/my-tips">My Tips</Link>
-      </li>
-      <li>
-        <Link to="/login" className="btn">
-          Login
-        </Link>
+        <NavLink to="/my-tips">My Tips</NavLink>
       </li>
     </>
   );
@@ -94,14 +89,13 @@ const Navbar = () => {
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">{links}</ul>
           </div>
+          <Link to="/login" className="btn btn-primary btn-sm">
+            Login
+          </Link>
 
           {/* theme controller */}
           <label className="toggle text-base-content">
-            <input
-              type="checkbox"
-              value="coffee"
-              className="theme-controller"
-            />
+            <input type="checkbox" value="dark" className="theme-controller" />
 
             <svg
               aria-label="sun"

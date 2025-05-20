@@ -1,0 +1,105 @@
+import { AiFillGithub, AiFillGoogleCircle } from "react-icons/ai";
+import { Link } from "react-router";
+
+const Login = () => {
+  //   handle signin with google
+  const handleSignInWithGoogle = () => {};
+  //   handle signin with github
+  const handleSignInWithGithub = () => {};
+  //   handle login using email & password
+  const handleLogin = (e) => {
+    e.preventDefault();
+
+    const name = e.target.email.value;
+    const password = e.target.password.value;
+    console.log(name, password);
+  };
+  return (
+    <div className="flex items-center justify-center min-h-[calc(100vh-82px)]">
+      <div className="flex flex-col max-w-md p-6 rounded-md sm:p-10 border border-white bg-base-50 text-base-800 shadow-2xl">
+        <div className="mb-8 text-center">
+          <h1 className="my-3 text-4xl font-bold">Sign in</h1>
+          <p className="text-sm dark:text-gray-600">
+            Sign in to access your account
+          </p>
+        </div>
+        <form onSubmit={handleLogin} className="space-y-12">
+          <div className="space-y-4">
+            <div>
+              <label htmlFor="email" className="block mb-2 text-sm">
+                Email address
+              </label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                required
+                placeholder="email@domain.com"
+                className="validator w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800"
+              />
+              <div className="validator-hint">Enter valid email address</div>
+            </div>
+            <div>
+              <div className="flex justify-between mb-2">
+                <label htmlFor="password" className="text-sm">
+                  Password
+                </label>
+                <a
+                  rel="noopener noreferrer"
+                  href="#"
+                  className="text-xs text-primary hover:underline"
+                >
+                  Forgot password?
+                </a>
+              </div>
+              <input
+                type="password"
+                name="password"
+                id="password"
+                placeholder="*****"
+                required
+                className="validator w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800"
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <div>
+              <button type="submit" className="btn btn-primary w-full">
+                Sign in
+              </button>
+            </div>
+            <p className="px-6 text-sm text-center dark:text-gray-600">
+              Don't have an account yet?
+              <Link
+                to="/auth/register"
+                className="hover:underline text-primary"
+              >
+                {" "}
+                Sign up
+              </Link>
+              .
+            </p>
+          </div>
+        </form>
+        {/* signup using other */}
+        <div className="my-6 mx-auto text-center space-x-3">
+          <h3 className="text-sm text-accent my-4">Or Signup using</h3>
+          <button
+            onClick={() => handleSignInWithGoogle()}
+            className="text-secondary cursor-pointer"
+          >
+            <AiFillGoogleCircle size={32} />
+          </button>
+          <button
+            onClick={() => handleSignInWithGithub()}
+            className="text-black cursor-pointer"
+          >
+            <AiFillGithub size={32} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Login;

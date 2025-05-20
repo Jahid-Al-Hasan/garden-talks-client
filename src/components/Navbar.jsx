@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthContext";
 import Swal from "sweetalert2";
@@ -9,6 +9,10 @@ import { CiLight } from "react-icons/ci";
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   const { theme, setTheme } = useContext(ThemeContext);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
 
   const links = (
     <>
@@ -78,9 +82,9 @@ const Navbar = () => {
               {links}
             </ul>
           </div>
-          <Link to="/" class="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-2">
             <svg
-              class="w-44 h-auto"
+              className="w-44 h-auto"
               viewBox="0 0 180 50"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -94,7 +98,7 @@ const Navbar = () => {
                 <path
                   d="M25 0 C28 15, 30 25, 25 45"
                   stroke="#1E5128"
-                  stroke-width="2"
+                  strokeWidth="2"
                 />
               </g>
 
@@ -102,10 +106,10 @@ const Navbar = () => {
               <text
                 x="60"
                 y="35"
-                font-family="Verdana, sans-serif"
-                font-size="26"
+                fontFamily="Verdana, sans-serif"
+                fontSize="26"
                 fill="#1E5128"
-                font-weight="bold"
+                fontWeight="bold"
               >
                 Verdania
               </text>

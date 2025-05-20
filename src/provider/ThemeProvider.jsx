@@ -10,7 +10,9 @@ const ThemeProvider = ({ children }) => {
   };
   return (
     <div>
-      <ThemeContext value={themeInfo}>{children}</ThemeContext>
+      <ThemeContext.Provider value={themeInfo}>
+        {children}
+      </ThemeContext.Provider>
     </div>
   );
 };

@@ -7,6 +7,7 @@ import Swal from "sweetalert2";
 
 const Login = () => {
   const { user, loading, signInWithGoogle } = useContext(AuthContext);
+
   if (loading) {
     return <Loading />;
   }

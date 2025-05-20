@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import { Link, Navigate } from "react-router";
+import { Link, Navigate, useNavigate } from "react-router";
 import { AiFillGoogleCircle } from "react-icons/ai";
 import { FaEye } from "react-icons/fa";
 import { IoEyeOff } from "react-icons/io5";
@@ -9,8 +9,10 @@ import Loading from "../../components/Loading/Loading";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
 
-  const { user, loading, signInWithGoogle } = useContext(AuthContext);
+  const { user, loading, signInWithGoogle, createUser, profileUpdate } =
+    useContext(AuthContext);
 
   if (loading) {
     return <Loading />;
@@ -40,7 +42,30 @@ const Register = () => {
     const email = e.target.email.value;
     const password = e.target.password.value;
 
-    console.log(name, photoURL, email, password);
+    createUser(email, password)
+      .then(() => {
+        // profile update/create new
+        if (name && photoURL) {
+          profileUpdate(name, photoURL)
+            .then()
+            .catch((err) => {
+              console.log(err);
+            });
+        }
+        Swal.fire({
+          title: "Register successfully",
+          icon: "success",
+          draggable: true,
+        });
+        navigate("/");
+      })
+      .catch((err) => {
+        Swal.fire({
+          title: `${err.message}`,
+          icon: "error",
+        });
+        console.log(err);
+      });
   };
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-82px)] md:my-10">
@@ -134,7 +159,7 @@ const Register = () => {
         </form>
         {/* signup using other */}
         <div className="my-6 mx-auto text-center space-x-3">
-          <h3 className="text-sm text-accent my-4">Or Signup using</h3>
+          <h3 className="text-sm text-accent my-4">Or, Signup using</h3>
           <button
             onClick={() => handleSignInWithGoogle()}
             className="text-secondary cursor-pointer"

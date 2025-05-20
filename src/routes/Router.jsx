@@ -4,6 +4,7 @@ import Error from "../components/Error";
 import Home from "../pages/Home/Home.jsx";
 import Login from "../pages/Login/Login.jsx";
 import Register from "../pages/Register/Register";
+import Loading from "../components/Loading/Loading.jsx";
 
 const router = createBrowserRouter([
   {
@@ -11,7 +12,12 @@ const router = createBrowserRouter([
     Component: RootLayout,
     errorElement: <Error />,
     children: [
-      { index: true, Component: Home },
+      {
+        index: true,
+        loader: () => fetch("http://localhost:3001/api/v1/events"),
+        Component: Home,
+        hydrateFallbackElement: <Loading />,
+      },
       { path: "login", Component: Login },
       { path: "register", Component: Register },
     ],

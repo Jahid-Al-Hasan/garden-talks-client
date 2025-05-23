@@ -27,12 +27,16 @@ const Navbar = () => {
       <li>
         <NavLink to="/browse-tips">Browse Tips</NavLink>
       </li>
-      <li>
-        <NavLink to="/share-tips">Share a Garden Tip</NavLink>
-      </li>
-      <li>
-        <NavLink to="/my-tips">My Tips</NavLink>
-      </li>
+      {user && (
+        <>
+          <li>
+            <NavLink to="/share-tips">Share a Garden Tip</NavLink>
+          </li>
+          <li>
+            <NavLink to="/my-tips">My Tips</NavLink>
+          </li>
+        </>
+      )}
     </>
   );
 

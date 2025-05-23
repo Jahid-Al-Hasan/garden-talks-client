@@ -7,6 +7,7 @@ import Register from "../pages/Register/Register";
 import Loading from "../components/Loading/Loading.jsx";
 import ShareGardenTips from "../pages/ShareGardenTIps/ShareGardenTips.jsx";
 import ProtectedRoute from "../provider/ProtectedRoute.jsx";
+import BrowseTips from "../pages/BrowseTips/BrowseTips.jsx";
 
 const router = createBrowserRouter([
   {
@@ -32,6 +33,11 @@ const router = createBrowserRouter([
             <ShareGardenTips />
           </ProtectedRoute>
         ),
+      },
+      {
+        path: "browse-tips",
+        loader: () => fetch("http://localhost:3001/api/v1/tips"),
+        Component: BrowseTips,
       },
     ],
   },

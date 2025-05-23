@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { ThemeContext } from "../../provider/ThemeContext";
 
 const FeaturedGardeners = () => {
+  const { theme } = useContext(ThemeContext);
   const [gardeners, setGardeners] = useState([]);
 
   useEffect(() => {
@@ -17,7 +19,9 @@ const FeaturedGardeners = () => {
         {gardeners.map((gardener) => (
           <div
             key={gardener.id}
-            className="bg-base-200 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow h-full flex flex-col"
+            className={`bg-base-200 ${
+              theme === "light" && "bg-white"
+            } rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow h-full flex flex-col`}
           >
             <img
               src={gardener.image}
@@ -57,7 +61,7 @@ const FeaturedGardeners = () => {
                     {gardener.specialties.map((skill) => (
                       <span
                         key={skill}
-                        className="bg-gray-600 text-base-100 text-xs px-2 py-1 rounded"
+                        className="bg-gray-200 text-gray-500 text-xs px-2 py-1 rounded"
                       >
                         {skill}
                       </span>
@@ -65,7 +69,7 @@ const FeaturedGardeners = () => {
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm text-gray-700">{gardener.bio}</p>
+                <p className="mt-3 text-sm opacity-60">{gardener.bio}</p>
               </div>
 
               <div className="mt-4 flex justify-between items-center">

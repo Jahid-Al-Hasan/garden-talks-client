@@ -1,0 +1,88 @@
+import React, { useEffect, useState } from "react";
+
+const FeaturedGardeners = () => {
+  const [gardeners, setGardeners] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3001/api/v1/activeGardeners")
+      .then((res) => res.json())
+      .then((data) => setGardeners(data));
+  }, []);
+
+  return (
+    <div className="text-center space-y-3">
+      <h1 className="text-2xl md:text-4xl">Featured Gardeners</h1>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+        {gardeners.map((gardener) => (
+          <div
+            key={gardener.id}
+            className="bg-base-200 rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow h-full flex flex-col"
+          >
+            <img
+              src={gardener.image}
+              alt={gardener.name}
+              className="w-full h-48 object-cover"
+            />
+            <div className="p-4 flex flex-col flex-1 justify-between">
+              <div>
+                <div className="flex justify-between items-start">
+                  <h2 className="text-xl font-bold">{gardener.name}</h2>
+                  <span className="bg-base-100 text-green-500 text-xs px-2 py-1 rounded-full">
+                    {gardener.status}
+                  </span>
+                </div>
+                <p className="text-gray-500 mt-1">
+                  {gardener.age} years • {gardener.gender}
+                </p>
+
+                <div className="mt-3 space-y-1">
+                  <p className="text-sm">
+                    <span className="font-semibold">Experience:</span>{" "}
+                    {gardener.experience} years
+                  </p>
+                  <p className="text-sm">
+                    <span className="font-semibold">Location:</span>{" "}
+                    {gardener.location}
+                  </p>
+                  <p className="text-sm">
+                    <span className="font-semibold">Tips Shared:</span>{" "}
+                    {gardener.totalSharedTips}
+                  </p>
+                </div>
+
+                <div className="mt-3">
+                  <p className="text-sm font-semibold">Specialties:</p>
+                  <div className="flex flex-wrap gap-1 mt-1">
+                    {gardener.specialties.map((skill) => (
+                      <span
+                        key={skill}
+                        className="bg-gray-600 text-base-100 text-xs px-2 py-1 rounded"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-3 text-sm text-gray-700">{gardener.bio}</p>
+              </div>
+
+              <div className="mt-4 flex justify-between items-center">
+                <div className="flex items-center">
+                  <span className="text-yellow-500">★</span>
+                  <span className="ml-1 text-sm">{gardener.rating}</span>
+                </div>
+                <button className="btn btn-primary btn-sm rounded-full">
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default FeaturedGardeners;

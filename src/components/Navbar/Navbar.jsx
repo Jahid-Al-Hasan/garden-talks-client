@@ -1,14 +1,16 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router";
-import { AuthContext } from "../provider/AuthContext";
+import { AuthContext } from "../../provider/AuthContext";
 import Swal from "sweetalert2";
-import { ThemeContext } from "../provider/ThemeContext";
+import { ThemeContext } from "../../provider/ThemeContext";
 import { MdDarkMode } from "react-icons/md";
 import { CiLight } from "react-icons/ci";
+import { Tooltip } from "react-tooltip";
 
 const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   const { theme, setTheme } = useContext(ThemeContext);
+  const [showLogout, setShowLogout] = useState(false);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -122,13 +124,41 @@ const Navbar = () => {
             <ul className="menu menu-horizontal px-1">{links}</ul>
           </div>
           {user ? (
-            <Link
-              to="/"
-              className="btn btn-primary"
-              onClick={() => handleLogout()}
-            >
-              Logout
-            </Link>
+            <>
+              <div
+                className="avatar avatar-online dropdown"
+                data-tooltip-id="my-tooltip-inline"
+                // data-tooltip-delay-hide={500}
+                // data-tooltip-delay-show={500}
+                data-tooltip-content={user?.displayName}
+              >
+                <div
+                  tabIndex={1}
+                  onClick={() => setShowLogout(!showLogout)}
+                  className="w-7 rounded-full"
+                >
+                  <img src={user?.photoURL} />
+                  {console.log(user)}
+                </div>
+                <ul
+                  tabIndex={1}
+                  className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-8  shadow"
+                >
+                  <Link to="/" className="" onClick={() => handleLogout()}>
+                    Logout
+                  </Link>
+                </ul>
+              </div>
+              <Tooltip
+                id="my-tooltip-inline"
+                place="bottom-end"
+                style={{
+                  backgroundColor: "white",
+                  color: "green",
+                  zIndex: "40",
+                }}
+              ></Tooltip>
+            </>
           ) : (
             <Link to="/login" className="btn btn-primary btn-sm">
               Login

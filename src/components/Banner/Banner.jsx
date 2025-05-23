@@ -37,7 +37,7 @@ const Banner = () => {
   };
 
   return (
-    <div className="w-full max-h-[600px] overflow-hidden rounded-xl shadow-xl">
+    <div className="w-full max-h-[600px] overflow-hidden">
       <Slide
         autoplay
         infinite

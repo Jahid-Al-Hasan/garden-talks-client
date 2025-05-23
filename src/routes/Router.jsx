@@ -5,6 +5,7 @@ import Home from "../pages/Home/Home.jsx";
 import Login from "../pages/Login/Login.jsx";
 import Register from "../pages/Register/Register";
 import Loading from "../components/Loading/Loading.jsx";
+import ShareGardenTips from "../pages/ShareGardenTIps/ShareGardenTips.jsx";
 
 const router = createBrowserRouter([
   {
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
       },
       { path: "login", Component: Login },
       { path: "register", Component: Register },
+      { path: "share-tips", Component: ShareGardenTips },
     ],
   },
 ]);

@@ -138,7 +138,6 @@ const Navbar = () => {
                   className="w-7 rounded-full"
                 >
                   <img src={user?.photoURL} />
-                  {console.log(user)}
                 </div>
                 <ul
                   tabIndex={1}

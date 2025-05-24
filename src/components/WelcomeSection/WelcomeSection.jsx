@@ -1,6 +1,7 @@
 import React from "react";
 import { FaSeedling, FaUsers, FaLeaf, FaChartLine } from "react-icons/fa";
 import { Link } from "react-router";
+import { Typewriter } from "react-simple-typewriter";
 
 const WelcomeSection = () => {
   return (
@@ -14,7 +15,11 @@ const WelcomeSection = () => {
             </div>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-base-content mb-4">
-            Welcome to the World's Largest Gardening Community
+            <Typewriter
+              cursor="true"
+              loop="true"
+              words={["Welcome to the World's Largest Gardening Community"]}
+            />
           </h1>
           <p className="text-lg text-base-content opacity-80 max-w-3xl mx-auto mb-8">
             A vibrant community for garden lovers of all levels. Share tips, get

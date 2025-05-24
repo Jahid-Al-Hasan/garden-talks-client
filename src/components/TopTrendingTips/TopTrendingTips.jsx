@@ -1,0 +1,64 @@
+import React, { useEffect, useState } from "react";
+import { FaEye } from "react-icons/fa";
+import { SlLike } from "react-icons/sl";
+
+const TopTrendingTips = () => {
+  const [topTrendingTips, setTopTrendingTips] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3001/api/v1/tips/topTrending")
+      .then((res) => res.json())
+      .then((data) => setTopTrendingTips(data));
+  }, []);
+
+  return (
+    <section className="py-16 bg-base-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <h2 className="text-4xl font-bold text-base-content mb-3">
+            Top Trending Gardening Tips
+          </h2>
+          <p className="text-lg text-base-content opacity-80 max-w-2xl mx-auto">
+            Discover the most liked gardening tips from our community.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {topTrendingTips.map((tip) => (
+            <div
+              key={tip._id}
+              className="bg-base-100 shadow-md hover:shadow-xl transition-shadow duration-300 h-full flex flex-col"
+            >
+              <img
+                src={tip.imageUrl}
+                alt={tip.title}
+                className="w-full h-56 object-cover"
+              />
+              <div className="p-6 flex-grow flex flex-col">
+                <span className="text-sm text-primary mb-2 uppercase font-semibold tracking-wide">
+                  {tip.category}
+                </span>
+                <h3 className="text-2xl font-semibold text-base-content mb-3">
+                  {tip.title}
+                </h3>
+                <p className="text-base-content opacity-70 mb-4 line-clamp-3">
+                  {tip.description}
+                </p>
+                <div className="mt-auto flex justify-between items-center">
+                  <button className="btn btn-primary btn-sm flex items-center gap-2">
+                    <FaEye /> See More
+                  </button>
+                  <div className="text-blue-500 flex items-center gap-2">
+                    <SlLike className=" " /> <span>{tip?.likes || "0"}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default TopTrendingTips;

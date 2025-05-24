@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { ThemeContext } from "../../provider/ThemeContext";
+import { FaLeaf } from "react-icons/fa";
 
 const FeaturedGardeners = () => {
   const { theme } = useContext(ThemeContext);
@@ -13,9 +14,19 @@ const FeaturedGardeners = () => {
 
   return (
     <div className="text-center space-y-3">
-      <h1 className="text-2xl md:text-4xl">Featured Gardeners</h1>
+      <div className="text-center mb-10">
+        <h2 className="text-3xl font-bold text-base-content flex items-center justify-center gap-2">
+          <FaLeaf className="text-primary" />
+          Featured Gardeners
+        </h2>
+        <p className="text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto">
+          Meet our thriving community of green thumbs! These passionate
+          gardeners share their expertise, favorite plants, and proven tips to
+          help your garden flourish.
+        </p>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {gardeners.map((gardener) => (
           <div
             key={gardener.id}

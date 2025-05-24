@@ -1,23 +1,11 @@
 import React, { useContext } from "react";
 import { FaHeart, FaEye, FaUser } from "react-icons/fa";
 import { ThemeContext } from "../../provider/ThemeContext";
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData } from "react-router";
 
 const BrowseTips = () => {
   const { theme } = useContext(ThemeContext);
   const tips = useLoaderData();
-
-  const handleViewDetails = (tipId) => {
-    console.log("Viewing tip:", tipId);
-    // In a real app, navigate to tip details page
-    // navigate(`/tips/${tipId}`);
-  };
-
-  const handleLike = (tipId, e) => {
-    e.stopPropagation();
-    console.log("Liked tip:", tipId);
-    // In a real app, update likes in database
-  };
 
   return (
     <div className="p-4 min-h-screen my-12">
@@ -54,11 +42,7 @@ const BrowseTips = () => {
             </thead>
             <tbody className="divide-y divide-base-50">
               {tips.map((tip) => (
-                <tr
-                  key={tip._id}
-                  className="hover:bg-gray-50"
-                  onClick={() => handleViewDetails(tip._id)}
-                >
+                <tr key={tip._id} className="hover:bg-gray-50">
                   <td className="px-6 py-4">
                     <div className="flex items-center">
                       <div className="flex-shrink-0 h-12 w-12">
@@ -91,7 +75,6 @@ const BrowseTips = () => {
                   </td>
                   <td className="px-6 py-4">
                     <button
-                      onClick={(e) => handleLike(tip._id, e)}
                       className={`${
                         theme === "light" ? "text-gray-500" : "text-gray-800"
                       } flex items-center gap-2`}
@@ -101,18 +84,16 @@ const BrowseTips = () => {
                     </button>
                   </td>
                   <td className="px-6 py-4 text-sm font-medium">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleViewDetails(tip._id);
-                      }}
-                      className={`${
-                        theme === "light" ? "text-primary" : "text-black"
-                      } flex items-center cursor-pointer`}
-                    >
-                      <FaEye className="mr-1" />
-                      View
-                    </button>
+                    <Link to={`/tip-details/${tip._id}`}>
+                      <button
+                        className={`${
+                          theme === "light" ? "text-primary" : "text-black"
+                        } flex items-center cursor-pointer`}
+                      >
+                        <FaEye className="mr-1" />
+                        View
+                      </button>
+                    </Link>
                   </td>
                 </tr>
               ))}
@@ -128,7 +109,6 @@ const BrowseTips = () => {
               className={`${
                 theme === "light" ? "bg-white" : "bg-gray-600"
               } rounded-lg shadow p-4`}
-              onClick={() => handleViewDetails(tip._id)}
             >
               <div className="flex items-start">
                 {tip.imageUrl ? (
@@ -151,26 +131,16 @@ const BrowseTips = () => {
                 </div>
               </div>
               <div className="flex justify-between items-center mt-3">
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleLike(tip._id, e);
-                  }}
-                  className="flex items-center  text-green-500"
-                >
+                <button className="flex items-center  text-green-500">
                   <FaHeart className="mr-1" />
                   <span>{tip?.likes || "0"}</span>
                 </button>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleViewDetails(tip._id);
-                  }}
-                  className="flex items-center btn btn-outline btn-xs"
-                >
-                  <FaEye className="mr-1" />
-                  View Details
-                </button>
+                <Link to={`/tip-details/${tip._id}`}>
+                  <button className="flex items-center btn btn-outline btn-xs">
+                    <FaEye className="mr-1" />
+                    View Details
+                  </button>
+                </Link>
               </div>
             </div>
           ))}

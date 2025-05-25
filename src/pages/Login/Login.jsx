@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { AiFillGoogleCircle } from "react-icons/ai";
-import { Link, Navigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
 import Loading from "../../components/Loading/Loading";
 import Swal from "sweetalert2";
@@ -9,12 +9,17 @@ const Login = () => {
   const { user, loading, signInWithGoogle, loginUser } =
     useContext(AuthContext);
 
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // console.log(location.state);
+
   if (loading) {
     return <Loading />;
   }
 
   if (user) {
-    return <Navigate to="/" />;
+    return <Navigate to={location?.state || "/"} />;
   }
   //   handle signin with google
   const handleSignInWithGoogle = () => {
@@ -25,8 +30,16 @@ const Login = () => {
           icon: "success",
           draggable: true,
         });
+        navigate(location?.state || "/");
       })
-      .catch((err) => console.log(err));
+      .catch((err) => {
+        Swal.fire({
+          title: "login failed",
+          icon: "error",
+          draggable: true,
+        });
+        console.log(err);
+      });
   };
 
   //   handle login using email & password
@@ -43,13 +56,15 @@ const Login = () => {
           icon: "success",
           draggable: true,
         });
+        navigate(location?.state || "/");
       })
       .catch((err) => {
         Swal.fire({
-          title: err.message,
+          title: "User name or Password is not correct",
           icon: "error",
           draggable: true,
         });
+        console.log(err.message);
       });
   };
   return (

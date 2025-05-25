@@ -12,7 +12,7 @@ const ProtectedRoute = ({ children }) => {
   }
 
   if (!user) {
-    return <Navigate state={location.pathname} to="/login"></Navigate>;
+    return <Navigate state={location?.pathname} to="/login"></Navigate>;
   } else {
     return children;
   }

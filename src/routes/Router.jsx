@@ -9,6 +9,7 @@ import ShareGardenTips from "../pages/ShareGardenTIps/ShareGardenTips.jsx";
 import ProtectedRoute from "../provider/ProtectedRoute.jsx";
 import BrowseTips from "../pages/BrowseTips/BrowseTips.jsx";
 import TipDetails from "../pages/TipDetails/TipDetails.jsx";
+import MyTIps from "../pages/MyTIps/MyTIps.jsx";
 
 const router = createBrowserRouter([
   {
@@ -45,8 +46,20 @@ const router = createBrowserRouter([
         path: "tip-details/:id",
         loader: ({ params }) =>
           fetch(`http://localhost:3001/api/v1/tip/${params.id}`),
-        Component: TipDetails,
+        element: (
+          <ProtectedRoute>
+            <TipDetails />
+          </ProtectedRoute>
+        ),
         hydrateFallbackElement: <Loading />,
+      },
+      {
+        path: "my-tips",
+        element: (
+          <ProtectedRoute>
+            <MyTIps />
+          </ProtectedRoute>
+        ),
       },
     ],
   },

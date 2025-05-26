@@ -16,11 +16,11 @@ const LearningHub = () => {
     <section className="py-12 bg-base-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-base-content mb-2 flex items-center justify-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-base-content mb-2 flex items-center justify-center">
             <FaBook className="mr-3 text-primary" />
             Gardening 101 Learning Hub
           </h2>
-          <p className="text-lg text-base-content opacity-80 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-base-content opacity-80 max-w-2xl mx-auto">
             Beginner-friendly guides to help you start your gardening journey
           </p>
         </div>

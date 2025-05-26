@@ -64,7 +64,11 @@ const Navbar = () => {
       <div className="navbar bg-base-100 shadow-sm">
         <div className="navbar-start">
           <div className="dropdown">
-            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+            <div
+              tabIndex={0}
+              role="button"
+              className="btn btn-ghost lg:hidden p-1 pr-0"
+            >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-5 w-5"
@@ -145,16 +149,20 @@ const Navbar = () => {
                 </div>
                 <ul
                   tabIndex={1}
-                  className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-8  shadow"
+                  className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-8 text-accent shadow"
                 >
-                  <Link to="/" className="" onClick={() => handleLogout()}>
+                  <Link
+                    to="/"
+                    className="btn btn-sm"
+                    onClick={() => handleLogout()}
+                  >
                     Logout
                   </Link>
                 </ul>
               </div>
               <Tooltip
                 id="my-tooltip-inline"
-                place="bottom-end"
+                place="left"
                 style={{
                   backgroundColor: "white",
                   color: "green",

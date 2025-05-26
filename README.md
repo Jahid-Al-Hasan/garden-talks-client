@@ -30,6 +30,7 @@ It is designed to allow users to **share gardening tips and experiences, discove
 | **sweetalert2**             | Alert and confirmation popups   |
 | **React Router**            | Client-side routing             |
 | **react-simple-typewriter** | Typewriter text effect          |
+| **react-tooltip**           | display floating react element  |
 | **react-slideshow-image**   | Image slideshow functionality   |
 | **Fetch API**               | Handling HTTP requests          |
 | **Vite**                    | Fast development server/bundler |

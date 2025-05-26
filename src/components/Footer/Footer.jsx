@@ -2,13 +2,13 @@ import { Link } from "react-router";
 import {
   FaFacebook,
   FaInstagram,
-  FaTwitter,
   FaEnvelope,
   FaPhone,
   FaMapMarkerAlt,
 } from "react-icons/fa";
 import { useContext } from "react";
 import { ThemeContext } from "../../provider/ThemeContext";
+import { FaXTwitter } from "react-icons/fa6";
 
 const Footer = () => {
   const { theme } = useContext(ThemeContext);
@@ -21,7 +21,7 @@ const Footer = () => {
       } text-gray-100 py-12 px-4 sm:px-6 lg:px-8`}
     >
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Column 1: Contact Info */}
           <div className="space-y-4">
             <h3
@@ -131,7 +131,7 @@ const Footer = () => {
                 } text-white p-3 rounded-full transition`}
                 aria-label="Twitter"
               >
-                <FaTwitter className="w-5 h-5" />
+                <FaXTwitter className="w-5 h-5" />
               </Link>
             </div>
             <div className="pt-2">

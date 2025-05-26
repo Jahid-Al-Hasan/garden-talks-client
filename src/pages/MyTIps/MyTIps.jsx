@@ -1,9 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../provider/AuthContext";
 import { AiOutlineEdit } from "react-icons/ai";
-import { MdDeleteForever } from "react-icons/md";
+import { MdDeleteForever, MdOutlineTipsAndUpdates } from "react-icons/md";
 import Swal from "sweetalert2";
 import { BsImageFill } from "react-icons/bs";
+import { Link } from "react-router";
+import { FaEye } from "react-icons/fa";
 
 const MyTIps = () => {
   const [myTips, setMyTips] = useState([]);
@@ -95,86 +97,126 @@ const MyTIps = () => {
   useEffect(() => {
     fetch(`http://localhost:3001/api/v1/tips/my-tips?email=${user?.email}`)
       .then((res) => res.json())
-      .then((data) => setMyTips(data));
+      .then((data) => {
+        // console.log(data);
+        setMyTips(data);
+      });
     // console.log("useEffect updataed");
   }, [user?.email, updatePage]);
 
   return (
-    <div className="max-w-7xl mx-auto my-12 min-h-[calc(100vh-200px)]">
-      <h1 className="text-2xl font-bold mb-2 my-4">My Tips</h1>
-      {/* my tips table */}
-      <div className="overflow-x-auto bg-base-200 p-4">
-        <table className="table">
-          {/* head */}
-          <thead>
-            <tr>
-              <th></th>
-              <th>Tip</th>
-              <th>Category</th>
-              <th>Likes</th>
-              <th>Availability</th>
-              <th>edit</th>
-              <th>delete</th>
-            </tr>
-          </thead>
-          <tbody>
-            {/* row 1 */}
-            {myTips.map((tip, index) => {
-              return (
-                <tr key={tip._id}>
-                  <th>{index + 1}</th>
-                  <td>
-                    <div className="flex items-center">
-                      <div className="flex-shrink-0 h-12 w-12">
-                        {tip.imageUrl ? (
-                          <img
-                            className="h-12 w-12 rounded-md object-cover"
-                            src={tip?.imageUrl}
-                            alt="tip title"
-                          />
-                        ) : (
-                          <div className="h-12 w-12 rounded-md bg-gray-200 flex items-center justify-center">
-                            <BsImageFill className="text-gray-400" />
-                          </div>
-                        )}
-                      </div>
-                      <div className="ml-4">
-                        <div className="text-md font-medium">{tip?.title}</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <span className="badge badge-primary">{tip?.category}</span>
-                  </td>
-                  <td>
-                    <span className="ml-3">{tip?.likes || 0}</span>
-                  </td>
-                  <td>
-                    <span className="ml-3">{tip?.availability}</span>
-                  </td>
-                  <td>
-                    <AiOutlineEdit
-                      onClick={() => {
-                        setSelectedTip(tip);
-                        document.getElementById("edit_tip_modal").showModal();
-                      }}
-                      size={24}
-                      className="text-primary cursor-pointer ml-2"
-                    />
-                  </td>
-                  <th>
-                    <MdDeleteForever
-                      onClick={() => handleDelete(tip?._id)}
-                      size={24}
-                      className="cursor-pointer text-secondary ml-3"
-                    />
-                  </th>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+    <div className="max-w-7xl mx-auto p-2 my-12 min-h-[calc(100vh-200px)]">
+      <div className="text-center mb-10">
+        <h2 className="text-3xl font-bold text-base-content flex items-center justify-center gap-2">
+          <MdOutlineTipsAndUpdates className="text-primary" />
+          My Tips
+        </h2>
+        <p className="text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto">
+          Discover practical gardening tips shared by you! Whether it’s about
+          nurturing houseplants, boosting blooms, or tackling pests, your
+          contributions inspire and guide fellow gardeners in growing vibrant,
+          healthy gardens.
+        </p>
       </div>
+      {/* my tips table */}
+      {myTips.length !== 0 ? (
+        <div className="overflow-x-auto bg-base-200 p-4">
+          <table className="table">
+            {/* head */}
+            <thead>
+              <tr>
+                <th></th>
+                <th>Tip</th>
+                <th>Visibility</th>
+                <th>Likes</th>
+                <th>Details</th>
+                <th>edit</th>
+                <th>delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              {/* row 1 */}
+              {myTips.map((tip, index) => {
+                return (
+                  <tr key={tip._id}>
+                    <th>{index + 1}</th>
+                    <td>
+                      <div className="flex items-center">
+                        <div className="flex-shrink-0 h-12 w-12">
+                          {tip.imageUrl ? (
+                            <img
+                              className="h-12 w-12 rounded-md object-cover"
+                              src={tip?.imageUrl}
+                              alt="tip title"
+                            />
+                          ) : (
+                            <div className="h-12 w-12 rounded-md bg-gray-200 flex items-center justify-center">
+                              <BsImageFill className="text-gray-400" />
+                            </div>
+                          )}
+                        </div>
+                        <div className="ml-4">
+                          <div className="text-md font-medium">
+                            {tip?.title}
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <span
+                        className={`text-white badge ${
+                          tip?.availability !== "public"
+                            ? "badge-secondary"
+                            : "badge-accent"
+                        }`}
+                      >
+                        {tip?.availability}
+                      </span>
+                    </td>
+                    <td>
+                      <span className="ml-3">{tip?.likes || 0}</span>
+                    </td>
+                    <td>
+                      <Link to={`/tip-details/${tip._id}`}>
+                        <button
+                          className={` flex items-center cursor-pointer text-primary`}
+                        >
+                          <FaEye className="mr-1" />
+                          View
+                        </button>
+                      </Link>
+                    </td>
+                    <td>
+                      <AiOutlineEdit
+                        onClick={() => {
+                          setSelectedTip(tip);
+                          document.getElementById("edit_tip_modal").showModal();
+                        }}
+                        size={24}
+                        className="text-accent cursor-pointer ml-2"
+                      />
+                    </td>
+                    <th>
+                      <MdDeleteForever
+                        onClick={() => handleDelete(tip?._id)}
+                        size={24}
+                        className="cursor-pointer text-secondary ml-3"
+                      />
+                    </th>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3 items-center justify-center text-lg text-accent font-semibold ">
+          <h1>Share your first TIP</h1>
+          <Link to="/share-tips">
+            <button className="btn btn-primary">Share Tip</button>
+          </Link>
+        </div>
+      )}
       {/* modal */}
       <dialog
         id="edit_tip_modal"

@@ -14,13 +14,16 @@ const TipDetails = () => {
   const [tip, setTip] = useState(loadedTip);
 
   const handleLike = () => {
-    fetch(`http://localhost:3001/api/v1/tip/${tip._id}`, {
-      method: "PATCH",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify({ like: true }),
-    })
+    fetch(
+      `https://gardening-community-server-side.vercel.app/api/v1/tip/${tip._id}`,
+      {
+        method: "PATCH",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ like: true }),
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
         if (data.modifiedCount > 0) {

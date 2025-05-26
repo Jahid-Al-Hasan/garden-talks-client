@@ -8,7 +8,9 @@ const TopTrendingTips = () => {
   const [topTrendingTips, setTopTrendingTips] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3001/api/v1/tips/topTrending")
+    fetch(
+      "https://gardening-community-server-side.vercel.app/api/v1/tips/topTrending"
+    )
       .then((res) => res.json())
       .then((data) => setTopTrendingTips(data));
   }, []);

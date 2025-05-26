@@ -5,7 +5,9 @@ const LearningHub = () => {
   const [beginnerGuides, setBeginnerGuides] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3001/api/v1/learning-hub")
+    fetch(
+      "https://gardening-community-server-side.vercel.app/api/v1/learning-hub"
+    )
       .then((res) => res.json())
       .then((data) => setBeginnerGuides(data));
   }, []);

@@ -17,7 +17,7 @@ const ShareGardenTips = () => {
     const tipData = Object.fromEntries(formData.entries());
 
     // console.log(tipData);
-    fetch("http://localhost:3001/api/v1/tip", {
+    fetch("https://gardening-community-server-side.vercel.app/api/v1/tip", {
       method: "POST",
       headers: {
         "content-type": "application/json",

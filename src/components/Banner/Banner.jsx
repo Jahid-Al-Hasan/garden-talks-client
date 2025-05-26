@@ -73,7 +73,7 @@ const Banner = () => {
                       <span> | {event.location.name || event.location}</span>
                     )}
                   </div>
-                  <button className="btn btn-lg btn-primary rounded-full">
+                  <button className="btn btn-md md:btn-lg btn-primary rounded-full">
                     {event.category}
                   </button>
                 </div>

@@ -21,7 +21,7 @@ const MyTIps = () => {
 
     // console.log(tipData);
     fetch(
-      `http://localhost:3001/api/v1/tips/updateById?id=${selectedTip._id}`,
+      `https://gardening-community-server-side.vercel.app/api/v1/tips/updateById?id=${selectedTip._id}`,
       {
         method: "PATCH",
         headers: {
@@ -71,9 +71,12 @@ const MyTIps = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3001/api/v1/tips/deleteById?id=${id}`, {
-          method: "DELETE",
-        })
+        fetch(
+          `https://gardening-community-server-side.vercel.app/api/v1/tips/deleteById?id=${id}`,
+          {
+            method: "DELETE",
+          }
+        )
           .then((res) => res.json())
           .then((data) => {
             if (data.deletedCount === 1) {
@@ -95,7 +98,9 @@ const MyTIps = () => {
   //   console.log("page updataed");
 
   useEffect(() => {
-    fetch(`http://localhost:3001/api/v1/tips/my-tips?email=${user?.email}`)
+    fetch(
+      `https://gardening-community-server-side.vercel.app/api/v1/tips/my-tips?email=${user?.email}`
+    )
       .then((res) => res.json())
       .then((data) => {
         // console.log(data);

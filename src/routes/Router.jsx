@@ -31,7 +31,10 @@ const router = createBrowserRouter([
       { path: "register", Component: Register },
       {
         path: "explore-gardeners",
-        loader: () => fetch("http://localhost:3001/api/v1/allGardeners"),
+        loader: () =>
+          fetch(
+            "https://gardening-community-server-side.vercel.app/api/v1/allGardeners"
+          ),
         Component: ExploreGardeners,
         hydrateFallbackElement: <Loading />,
       },
@@ -45,14 +48,19 @@ const router = createBrowserRouter([
       },
       {
         path: "browse-tips",
-        loader: () => fetch("http://localhost:3001/api/v1/tips"),
+        loader: () =>
+          fetch(
+            "https://gardening-community-server-side.vercel.app/api/v1/tips"
+          ),
         Component: BrowseTips,
         hydrateFallbackElement: <Loading />,
       },
       {
         path: "tip-details/:id",
         loader: ({ params }) =>
-          fetch(`http://localhost:3001/api/v1/tip/${params.id}`),
+          fetch(
+            `https://gardening-community-server-side.vercel.app/api/v1/tip/${params.id}`
+          ),
         element: (
           <ProtectedRoute>
             <TipDetails />

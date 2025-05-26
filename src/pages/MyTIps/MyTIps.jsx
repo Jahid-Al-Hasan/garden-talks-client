@@ -200,7 +200,7 @@ const MyTIps = () => {
                       <MdDeleteForever
                         onClick={() => handleDelete(tip?._id)}
                         size={24}
-                        className="cursor-pointer text-secondary ml-3"
+                        className="cursor-pointer ml-3"
                       />
                     </th>
                   </tr>

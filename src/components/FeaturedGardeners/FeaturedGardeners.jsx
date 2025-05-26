@@ -1,9 +1,7 @@
-import React, { useContext, useEffect, useState } from "react";
-import { ThemeContext } from "../../provider/ThemeContext";
+import React, { useEffect, useState } from "react";
 import { FaLeaf } from "react-icons/fa";
 
 const FeaturedGardeners = () => {
-  const { theme } = useContext(ThemeContext);
   const [gardeners, setGardeners] = useState([]);
 
   useEffect(() => {
@@ -13,34 +11,34 @@ const FeaturedGardeners = () => {
   }, []);
 
   return (
-    <div className="text-center space-y-3">
+    <div className="text-center space-y-3 p-2 lg:p-0">
       <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold text-base-content flex items-center justify-center gap-2">
+        <h2 className="text-2xl md:text-3xl font-bold text-base-content flex items-center justify-center gap-2">
           <FaLeaf className="text-primary" />
           Featured Gardeners
         </h2>
-        <p className="text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto">
+        <p className="text-base md:text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto">
           Meet our thriving community of green thumbs! These passionate
           gardeners share their expertise, favorite plants, and proven tips to
           help your garden flourish.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="carousel w-full space-x-4">
         {gardeners.map((gardener) => (
           <div
-            key={gardener.id}
-            className={`bg-base-200 ${
-              theme === "light" && "bg-white"
-            } rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow h-full flex flex-col`}
+            key={gardener?.id}
+            id={gardener?.id}
+            className="carousel-item w-sm bg-base-200 min-h-[580px] flex flex-col overflow-hidden"
           >
             <img
               src={gardener.image}
               alt={gardener.name}
               className="w-full h-48 object-cover"
             />
-            <div className="p-4 flex flex-col flex-1 justify-between">
-              <div>
+
+            <div className="p-4 flex flex-col flex-1">
+              <div className="flex flex-col flex-1">
                 <div className="flex justify-between items-start">
                   <h2 className="text-xl font-bold">{gardener.name}</h2>
                   <span className="bg-base-100 text-green-500 text-xs px-2 py-1 rounded-full">
@@ -80,20 +78,24 @@ const FeaturedGardeners = () => {
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm opacity-60">{gardener.bio}</p>
-              </div>
-
-              <div className="mt-4 flex justify-between items-center">
-                <div className="flex items-center">
-                  <span className="text-yellow-500">★</span>
-                  <span className="ml-1 text-sm">{gardener.rating}</span>
-                </div>
-                <button className="btn btn-primary btn-sm rounded-full">
-                  View Profile
-                </button>
+                <p className="mt-3 text-sm opacity-60 flex-1">
+                  {gardener.bio || <span className="invisible">No bio</span>}
+                </p>
               </div>
             </div>
           </div>
+        ))}
+      </div>
+
+      <div className="flex w-full justify-center gap-2 py-2">
+        {gardeners.map((gardener, index) => (
+          <a
+            key={gardener?.id}
+            href={`#${gardener?.id}`}
+            className="btn btn-xs"
+          >
+            {index + 1}
+          </a>
         ))}
       </div>
     </div>

@@ -19,7 +19,7 @@ const Register = () => {
   }
 
   if (user) {
-    return <Navigate to="/" />;
+    return <Navigate to={location?.state || "/"} />;
   }
   //   handle signin with google
   const handleSignInWithGoogle = () => {
@@ -64,7 +64,7 @@ const Register = () => {
           icon: "success",
           draggable: true,
         });
-        navigate("/");
+        navigate(location?.state || "/");
       })
       .catch((err) => {
         Swal.fire({
@@ -75,7 +75,7 @@ const Register = () => {
       });
   };
   return (
-    <div className="flex items-center justify-center min-h-[calc(100vh-82px)] md:my-10">
+    <div className="p-2 flex items-center justify-center min-h-[calc(100vh-82px)] md:my-10">
       <div className="flex flex-col max-w-md p-6 rounded-md sm:p-10 border border-white bg-base-50 text-base-800 shadow-2xl">
         <div className="mb-8 text-center">
           <h1 className="my-3 text-4xl font-bold">Sign up</h1>
@@ -83,7 +83,7 @@ const Register = () => {
             Sign up to create your account
           </p>
         </div>
-        <form onSubmit={handleSignup} className="space-y-12">
+        <form onSubmit={handleSignup}>
           <div className="space-y-4">
             {/* name */}
             <div>
@@ -92,8 +92,8 @@ const Register = () => {
                 type="text"
                 name="name"
                 required
-                placeholder="leroy@jenkins.com"
-                className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800"
+                placeholder="Your Name"
+                className="w-full input"
               />
             </div>
             {/* photo url */}
@@ -103,7 +103,7 @@ const Register = () => {
                 type="text"
                 name="photoURL"
                 placeholder="https://photoURL.jpg"
-                className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800"
+                className="w-full input"
               />
             </div>
             {/* email */}
@@ -113,10 +113,9 @@ const Register = () => {
                 type="email"
                 name="email"
                 required
-                placeholder="leroy@jenkins.com"
-                className="validator w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800"
+                placeholder="email@domain.com"
+                className="validator input w-full"
               />
-              <div className="validator-hint">Enter valid email address</div>
             </div>
             {/* password */}
             <div>
@@ -131,12 +130,12 @@ const Register = () => {
                   required
                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$"
                   title="Password should be at least 8 characters and include 1 uppercase, 1 lowercase, and a special character"
-                  className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800 pr-10"
+                  className="w-full input"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-3 text-gray-600 dark:text-gray-700"
+                  className="absolute right-3 top-3 opacity-70 cursor-pointer"
                   tabIndex={-1} // so it doesn't interfere with form focus
                 >
                   {showPassword ? <IoEyeOff /> : <FaEye />}

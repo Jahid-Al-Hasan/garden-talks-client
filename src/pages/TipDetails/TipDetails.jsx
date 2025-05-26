@@ -39,12 +39,12 @@ const TipDetails = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto my-12 px-4 sm:px-6 lg:px-8">
+    <div className="max-w-4xl mx-auto my-12 px-2 lg:px-0">
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">
           <MdOutlineTipsAndUpdates className="text-3xl text-primary" />
-          <h1 className="text-3xl md:text-4xl font-bold text-base-content">
+          <h1 className="text-2xl lg:text-4xl font-bold text-base-content">
             {tip?.title}
           </h1>
         </div>

@@ -10,11 +10,11 @@ const ExploreGardeners = () => {
   return (
     <div className="px-2 text-center space-y-3 max-w-7xl mx-auto my-14">
       <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold text-base-content flex items-center justify-center gap-2">
+        <h2 className="text-2xl md:text-3xl font-bold text-base-content flex items-center justify-center gap-2">
           <FaLeaf className="text-primary" />
           Our Gardeners
         </h2>
-        <p className="text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto">
+        <p className="text-base md:text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto p-4">
           Meet our thriving community of green thumbs! These passionate
           gardeners share their expertise, favorite plants, and proven tips to
           help your garden flourish.

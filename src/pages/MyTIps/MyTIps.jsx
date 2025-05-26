@@ -107,15 +107,14 @@ const MyTIps = () => {
   return (
     <div className="max-w-7xl mx-auto p-2 my-12 min-h-[calc(100vh-200px)]">
       <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold text-base-content flex items-center justify-center gap-2">
+        <h2 className="text-2xl md:text-3xl font-bold text-base-content flex items-center justify-center gap-2">
           <MdOutlineTipsAndUpdates className="text-primary" />
           My Tips
         </h2>
-        <p className="text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto">
-          Discover practical gardening tips shared by you! Whether it’s about
-          nurturing houseplants, boosting blooms, or tackling pests, your
-          contributions inspire and guide fellow gardeners in growing vibrant,
-          healthy gardens.
+        <p className="text-base md:text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto px-4 lg:px-0">
+          Discover practical gardening tips shared by you! Your contributions
+          inspire and guide fellow gardeners in growing vibrant, healthy
+          gardens.
         </p>
       </div>
       {/* my tips table */}
@@ -211,9 +210,11 @@ const MyTIps = () => {
         </div>
       ) : (
         <div className="flex flex-col gap-3 items-center justify-center text-lg text-accent font-semibold ">
-          <h1>Share your first TIP</h1>
+          <h1>NO TIP FOUND!</h1>
           <Link to="/share-tips">
-            <button className="btn btn-primary">Share Tip</button>
+            <button className="btn btn-primary rounded-full">
+              Share Your First Tip
+            </button>
           </Link>
         </div>
       )}

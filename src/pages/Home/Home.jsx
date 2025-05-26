@@ -11,8 +11,8 @@ const Home = () => {
       <Banner />
       <section className="space-y-32 my-32 max-w-7xl mx-auto">
         <WelcomeSection />
-        <FeaturedGardeners />
         <TopTrendingTips />
+        <FeaturedGardeners />
         <LearningHub />
       </section>
     </div>

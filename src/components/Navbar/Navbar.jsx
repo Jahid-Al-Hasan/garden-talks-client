@@ -11,6 +11,7 @@ const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   const { theme, setTheme } = useContext(ThemeContext);
   const [showLogout, setShowLogout] = useState(false);
+  console.log(user);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -143,9 +144,15 @@ const Navbar = () => {
                 <div
                   tabIndex={1}
                   onClick={() => setShowLogout(!showLogout)}
-                  className="w-7 rounded-full"
+                  className="w-7 rounded-full border-2 border-blue-700"
                 >
-                  <img src={user?.photoURL} />
+                  <img
+                    src={
+                      user.photoURL !== null
+                        ? user?.photoURL
+                        : "https://i.ibb.co/Y7J7ZRCq/icons8-user-100-2.png"
+                    }
+                  />
                 </div>
                 <ul
                   tabIndex={1}

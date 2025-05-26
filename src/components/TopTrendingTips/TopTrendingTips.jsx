@@ -17,11 +17,11 @@ const TopTrendingTips = () => {
     <section className="py-16 bg-base-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-base-content mb-2 flex items-center justify-center gap-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-base-content mb-2 flex items-center justify-center gap-4">
             <MdOutlineTipsAndUpdates className="text-3xl text-primary" />
             Top Trending Gardening Tips
           </h2>
-          <p className="text-lg text-base-content opacity-80 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-base-content opacity-80 max-w-2xl mx-auto">
             Discover the most liked gardening tips from our community.
           </p>
         </div>
@@ -38,13 +38,13 @@ const TopTrendingTips = () => {
                 className="w-full h-56 object-cover"
               />
               <div className="p-6 flex-grow flex flex-col">
-                <span className="text-sm text-primary mb-2 uppercase font-semibold tracking-wide">
+                <span className="text-xs md:text-sm text-primary mb-2 uppercase font-semibold tracking-wide">
                   {tip?.category}
                 </span>
-                <h3 className="text-2xl font-semibold text-base-content mb-3">
+                <h3 className="text-xl md:text-2xl font-semibold text-base-content mb-3">
                   {tip?.title}
                 </h3>
-                <p className="text-base-content opacity-70 mb-4 line-clamp-3">
+                <p className="text-sm md:text-base-content opacity-70 mb-4 line-clamp-3">
                   {tip?.description}
                 </p>
                 <div className="mt-auto flex justify-between items-center">

@@ -57,13 +57,13 @@ const Banner = () => {
             >
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/20 flex flex-col items-center justify-center pb-12 md:pb-20 text-center px-4">
                 <div className="max-w-4xl">
-                  <h2 className="text-white text-3xl md:text-5xl lg:text-6xl font-bold mb-4 drop-shadow-lg font-serif tracking-tight">
+                  <h2 className="text-white text-2xl md:text-4xl lg:text-5xl font-bold mb-4 drop-shadow-lg font-serif tracking-tight">
                     {event?.title}
                   </h2>
-                  <p className="text-white text-lg md:text-xl lg:text-2xl mb-4 drop-shadow-md max-w-2xl mx-auto">
+                  <p className="text-white text-base md:text-lg lg:text-xl mb-4 drop-shadow-md max-w-2xl mx-auto">
                     {event?.description}
                   </p>
-                  <div className="text-white text-md md:text-lg mb-6">
+                  <div className="text-white text-base md:text-lg mb-6">
                     {new Date(event?.date).toLocaleDateString("en-US", {
                       weekday: "long",
                       month: "long",

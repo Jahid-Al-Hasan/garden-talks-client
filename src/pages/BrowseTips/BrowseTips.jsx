@@ -11,11 +11,11 @@ const BrowseTips = () => {
   return (
     <div className="max-w-7xl mx-auto p-2 my-12 min-h-[calc(100vh-200px)]">
       <div className="text-center mb-10">
-        <h2 className="text-3xl font-bold text-base-content flex items-center justify-center gap-2">
+        <h2 className="text-2xl md:text-3xl font-bold text-base-content flex items-center justify-center gap-2">
           <MdOutlineTipsAndUpdates className="text-primary" />
           Gardening Tips
         </h2>
-        <p className="text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto">
+        <p className="text-base lg:text-lg text-base-content opacity-80 mt-2 max-w-2xl mx-auto">
           Explore practical gardening tips shared by our community.
         </p>
       </div>

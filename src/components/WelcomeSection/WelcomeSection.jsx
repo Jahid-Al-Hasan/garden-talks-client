@@ -14,14 +14,14 @@ const WelcomeSection = () => {
               <FaSeedling size={32} />
             </div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-base-content mb-4">
+          <h1 className="text-2xl md:text-4xl font-bold text-base-content mb-4">
             <Typewriter
               cursor="true"
               loop="true"
               words={["Welcome to the World's Largest Gardening Community"]}
             />
           </h1>
-          <p className="text-lg text-base-content opacity-80 max-w-3xl mx-auto mb-8">
+          <p className="text-base lg:text-lg text-base-content opacity-80 max-w-3xl mx-auto mb-8">
             A vibrant community for garden lovers of all levels. Share tips, get
             inspired, and grow together — whether you're planting your first
             seed or cultivating a lush backyard haven.

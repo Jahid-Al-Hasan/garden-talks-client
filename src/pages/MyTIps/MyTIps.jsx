@@ -30,7 +30,7 @@ const MyTIps = () => {
     )
       .then((res) => res.json())
       .then((data) => {
-        console.log(data);
+        // console.log(data);
         if (data.modifiedCount === 1) {
           document.getElementById("edit_tip_modal").close();
           setUpdatePage(!updatePage);

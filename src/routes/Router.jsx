@@ -10,6 +10,7 @@ import ProtectedRoute from "../provider/ProtectedRoute.jsx";
 import BrowseTips from "../pages/BrowseTips/BrowseTips.jsx";
 import TipDetails from "../pages/TipDetails/TipDetails.jsx";
 import MyTIps from "../pages/MyTIps/MyTIps.jsx";
+import ExploreGardeners from "../pages/ExploreGardeners/ExploreGardeners.jsx";
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,12 @@ const router = createBrowserRouter([
       },
       { path: "login", Component: Login },
       { path: "register", Component: Register },
+      {
+        path: "explore-gardeners",
+        loader: () => fetch("http://localhost:3001/api/v1/allGardeners"),
+        Component: ExploreGardeners,
+        hydrateFallbackElement: <Loading />,
+      },
       {
         path: "share-tips",
         element: (

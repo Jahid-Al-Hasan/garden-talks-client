@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router";
 import { AuthContext } from "../../provider/AuthContext";
 import Swal from "sweetalert2";
 import { ThemeContext } from "../../provider/ThemeContext";
-import { MdDarkMode } from "react-icons/md";
+import { MdDarkMode, MdLightMode } from "react-icons/md";
 import { CiLight } from "react-icons/ci";
 import { Tooltip } from "react-tooltip";
 
@@ -91,7 +91,7 @@ const Navbar = () => {
           <Link to="/" className="flex items-center space-x-2">
             <svg
               className="w-44 h-auto"
-              viewBox="0 0 180 50"
+              viewBox="0 0 220 50"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
             >
@@ -110,14 +110,14 @@ const Navbar = () => {
 
               {/* <!-- Brand Text --> */}
               <text
-                x="60"
+                x="55"
                 y="35"
                 fontFamily="Verdana, sans-serif"
                 fontSize="26"
-                fill="#1E5128"
+                fill={`${theme === "light" ? "#1E5128" : "#7FC790"}`}
                 fontWeight="bold"
               >
-                Verdania
+                Garden-Talks
               </text>
             </svg>
           </Link>
@@ -169,11 +169,14 @@ const Navbar = () => {
           )}
 
           {/* theme controller */}
-          <div onClick={() => handleTheme()}>
+          <div
+            onClick={() => handleTheme()}
+            className={`rounded-full border-2 border-accent bg-base-300`}
+          >
             {theme === "light" ? (
-              <MdDarkMode size={32} />
+              <MdLightMode size={32} className="text-primary mr-5 p-0.5" />
             ) : (
-              <CiLight size={32} />
+              <MdDarkMode size={32} className="text-accent ml-5" />
             )}
           </div>
         </div>

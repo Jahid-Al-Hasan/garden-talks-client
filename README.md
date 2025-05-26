@@ -5,7 +5,7 @@ It is designed to allow users to **share gardening tips and experiences, discove
 
 ---
 
-## 🌐 Check it out here 👉 [Garden-Talks](https://)
+## 🌐 Check it out here 👉 [Garden-Talks](https://gardening-community-d1389.web.app/)
 
 ## 🚀 Features
 

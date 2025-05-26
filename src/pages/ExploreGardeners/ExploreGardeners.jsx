@@ -2,13 +2,14 @@ import React, { useContext } from "react";
 import { useLoaderData } from "react-router";
 import { ThemeContext } from "../../provider/ThemeContext";
 import { FaLeaf } from "react-icons/fa";
-import { IoIosMail } from "react-icons/io";
+import PageTitle from "../../utils/PageTitle.jsx";
 
 const ExploreGardeners = () => {
   const gardeners = useLoaderData();
   const { theme } = useContext(ThemeContext);
   return (
     <div className="px-2 text-center space-y-3 max-w-7xl mx-auto my-14">
+      <PageTitle title="Explore Gardeners" />
       <div className="text-center mb-10">
         <h2 className="text-2xl md:text-3xl font-bold text-base-content flex items-center justify-center gap-2">
           <FaLeaf className="text-primary" />

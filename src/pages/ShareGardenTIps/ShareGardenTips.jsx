@@ -2,8 +2,8 @@ import { useContext } from "react";
 import { AuthContext } from "../../provider/AuthContext";
 import { ThemeContext } from "../../provider/ThemeContext";
 import Swal from "sweetalert2";
-import { LiaEdit } from "react-icons/lia";
 import { TiPin } from "react-icons/ti";
+import PageTitle from "../../utils/PageTitle.jsx";
 
 const ShareGardenTips = () => {
   const { user } = useContext(AuthContext);
@@ -43,6 +43,7 @@ const ShareGardenTips = () => {
 
   return (
     <div className="max-w-2xl mx-auto p-2 my-4 lg:my-12 min-h-[calc(100vh-200px)] md:bg-base-300">
+      <PageTitle title="Share Tips" />
       <div className="mb-4 p-4">
         <h2 className="text-2xl md:text-3xl font-bold text-base-content flex items-center gap-2">
           <TiPin className="text-primary" />

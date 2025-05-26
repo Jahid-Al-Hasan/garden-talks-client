@@ -2,8 +2,9 @@ import React, { useState } from "react";
 import { FaEye } from "react-icons/fa";
 import { Link, useLoaderData } from "react-router";
 import { MdOutlineTipsAndUpdates } from "react-icons/md";
-import { BsImageFill, BsNutFill } from "react-icons/bs";
+import { BsImageFill } from "react-icons/bs";
 import { AiOutlineLike } from "react-icons/ai";
+import PageTitle from "../../utils/PageTitle.jsx";
 
 const BrowseTips = () => {
   const loadTips = useLoaderData();
@@ -27,6 +28,7 @@ const BrowseTips = () => {
 
   return (
     <div className="max-w-7xl mx-auto p-2 my-12 min-h-[calc(100vh-200px)]">
+      <PageTitle title="Tips" />
       <div className="text-center mb-10">
         <h2 className="text-2xl md:text-3xl font-bold text-base-content flex items-center justify-center gap-2">
           <MdOutlineTipsAndUpdates className="text-primary" />

@@ -6,6 +6,7 @@ import { IoEyeOff } from "react-icons/io5";
 import { AuthContext } from "../../provider/AuthContext";
 import Swal from "sweetalert2";
 import Loading from "../../components/Loading/Loading";
+import PageTitle from "../../utils/PageTitle.jsx";
 
 const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -30,6 +31,7 @@ const Register = () => {
           icon: "success",
           draggable: true,
         });
+        navigate(location?.state || "/");
       })
       .catch((err) => {
         Swal.fire({
@@ -76,6 +78,7 @@ const Register = () => {
   };
   return (
     <div className="p-2 flex items-center justify-center min-h-[calc(100vh-82px)] md:my-10">
+      <PageTitle title="Register" />
       <div className="flex flex-col max-w-md p-6 rounded-md sm:p-10 border border-white bg-base-50 text-base-800 shadow-2xl">
         <div className="mb-8 text-center">
           <h1 className="my-3 text-4xl font-bold">Sign up</h1>

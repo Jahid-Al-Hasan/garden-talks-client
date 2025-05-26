@@ -13,11 +13,6 @@
   --color-accent: #706f6f;
 }
 
-@plugin "daisyui/theme" {
-  name: "dark";
-  /* --color-base-100: #4b5563; */
-}
-
 @utility btn-primary {
   @apply text-white;
 }

@@ -8,8 +8,16 @@ const FeaturedGardeners = () => {
     fetch(
       "https://gardening-community-server-side.vercel.app/api/v1/activeGardeners"
     )
-      .then((res) => res.json())
-      .then((data) => setGardeners(data));
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to load active gardeners");
+        }
+        return res.json();
+      })
+      .then((data) => setGardeners(data))
+      .catch((err) => {
+        console.error(err);
+      });
   }, []);
 
   return (

@@ -23,7 +23,11 @@ const router = createBrowserRouter([
         loader: () =>
           fetch(
             "https://gardening-community-server-side.vercel.app/api/v1/events"
-          ),
+          ).then((res) => {
+            if (!res.ok)
+              throw new Response("Failed to load tips", { status: 404 });
+            return res.json();
+          }),
         Component: Home,
         hydrateFallbackElement: <Loading />,
       },
@@ -34,7 +38,11 @@ const router = createBrowserRouter([
         loader: () =>
           fetch(
             "https://gardening-community-server-side.vercel.app/api/v1/allGardeners"
-          ),
+          ).then((res) => {
+            if (!res.ok)
+              throw new Response("Failed to load tips", { status: 404 });
+            return res.json();
+          }),
         Component: ExploreGardeners,
         hydrateFallbackElement: <Loading />,
       },
@@ -51,7 +59,11 @@ const router = createBrowserRouter([
         loader: () =>
           fetch(
             "https://gardening-community-server-side.vercel.app/api/v1/tips"
-          ),
+          ).then((res) => {
+            if (!res.ok)
+              throw new Response("Failed to load tips", { status: 404 });
+            return res.json();
+          }),
         Component: BrowseTips,
         hydrateFallbackElement: <Loading />,
       },
@@ -60,7 +72,12 @@ const router = createBrowserRouter([
         loader: ({ params }) =>
           fetch(
             `https://gardening-community-server-side.vercel.app/api/v1/tip/${params.id}`
-          ),
+          ).then((res) => {
+            if (!res.ok) {
+              throw new Response("Not Found", { status: 404 });
+            }
+            return res.json();
+          }),
         element: (
           <ProtectedRoute>
             <TipDetails />

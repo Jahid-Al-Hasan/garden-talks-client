@@ -8,6 +8,7 @@ import {
 } from "react-icons/md";
 import { useLoaderData } from "react-router";
 import Swal from "sweetalert2";
+import PageTitle from "../../utils/PageTitle.jsx";
 
 const TipDetails = () => {
   const loadedTip = useLoaderData();
@@ -43,6 +44,7 @@ const TipDetails = () => {
 
   return (
     <div className="max-w-4xl mx-auto my-12 px-2 lg:px-0">
+      <PageTitle title="Tip Details" />
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-4">

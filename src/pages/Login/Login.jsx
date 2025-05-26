@@ -6,6 +6,7 @@ import Loading from "../../components/Loading/Loading";
 import Swal from "sweetalert2";
 import { IoEyeOff } from "react-icons/io5";
 import { FaEye } from "react-icons/fa";
+import PageTitle from "../../utils/PageTitle.jsx";
 
 const Login = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -72,6 +73,7 @@ const Login = () => {
   };
   return (
     <div className="p-2 flex md:items-center justify-center min-h-[calc(100vh-82px)]">
+      <PageTitle title="Login" />
       <div className="flex flex-col w-full max-w-md p-6 rounded-md sm:p-10 border border-white bg-base-50 text-base-800 shadow-2xl">
         <div className="mb-8 text-center">
           <h1 className="my-3 text-4xl font-bold">Sign in</h1>

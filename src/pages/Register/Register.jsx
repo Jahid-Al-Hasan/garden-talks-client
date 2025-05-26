@@ -54,7 +54,7 @@ const Register = () => {
     createUser(email, password)
       .then(() => {
         // profile update/create new
-        if (name && photoURL) {
+        if (name || photoURL) {
           profileUpdate(name, photoURL)
             .then()
             .catch((err) => {

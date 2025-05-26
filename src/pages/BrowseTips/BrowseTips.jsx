@@ -1,12 +1,29 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaEye } from "react-icons/fa";
 import { Link, useLoaderData } from "react-router";
 import { MdOutlineTipsAndUpdates } from "react-icons/md";
-import { BsImageFill } from "react-icons/bs";
+import { BsImageFill, BsNutFill } from "react-icons/bs";
 import { AiOutlineLike } from "react-icons/ai";
 
 const BrowseTips = () => {
-  const tips = useLoaderData();
+  const loadTips = useLoaderData();
+  const [tips, setTips] = useState(loadTips);
+
+  // const tips = useLoaderData();
+
+  const handleFilter = (e) => {
+    const value = e.target.value;
+
+    if (value === "All") {
+      setTips(loadTips);
+    } else if (value === "Easy") {
+      setTips(loadTips.filter((tip) => tip.difficulty === "easy"));
+    } else if (value === "Medium") {
+      setTips(loadTips.filter((tip) => tip.difficulty === "medium"));
+    } else if (value === "Hard") {
+      setTips(loadTips.filter((tip) => tip.difficulty === "hard"));
+    }
+  };
 
   return (
     <div className="max-w-7xl mx-auto p-2 my-12 min-h-[calc(100vh-200px)]">
@@ -25,7 +42,20 @@ const BrowseTips = () => {
           {/* head */}
           <thead>
             <tr>
-              <th></th>
+              <th>
+                {/* filter */}
+                <select
+                  onChange={(e) => handleFilter(e)}
+                  defaultValue="All"
+                  className="m-0 select w-24"
+                >
+                  <option disabled>Difficulty Level</option>
+                  <option value="All">All</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </th>
               <th>Tip</th>
               <th>Category</th>
               <th>Difficulty</th>

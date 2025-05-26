@@ -11,7 +11,7 @@ const Navbar = () => {
   const { user, logOut } = useContext(AuthContext);
   const { theme, setTheme } = useContext(ThemeContext);
   const [showLogout, setShowLogout] = useState(false);
-  console.log(user);
+  // console.log(user);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
